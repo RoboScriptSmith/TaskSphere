@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskSphere - AI Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">🌐</div>
+          <span>TaskSphere</span>
+        </div>
+        <nav class="nav-menu">
+          <button class="nav-item active" onclick="newChat()">
+            <span class="icon">💬</span>
+            <span>New Chat</span>
+          </button>
+          <button class="nav-item" onclick="viewHistory()">
+            <span class="icon">📜</span>
+            <span>History</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="session-info">
+            <span class="status-dot"></span>
+            <span id="sessionDisplay">Session: default</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <main class="chat-container">
+        <!-- Header -->
+        <header class="chat-header">
+          <div class="header-content">
+            <h1>TaskSphere AI</h1>
+            <p class="subtitle">Your intelligent task management assistant</p>
+          </div>
+          <div class="header-actions">
+            <button
+              class="btn-icon"
+              onclick="clearSession()"
+              title="Clear Session"
+            >
+              🗑️
+            </button>
+          </div>
+        </header>
+
+        <!-- Messages -->
+        <div class="messages-container" id="messagesContainer">
+          <div class="welcome-message">
+            <div class="welcome-icon">🤖</div>
+            <h2>Welcome to TaskSphere!</h2>
+            <p>I can help you with:</p>
+            <div class="capabilities">
+              <div class="capability-card">
+                <span class="cap-icon">👥</span>
+                <span>Find best employee for a task</span>
+              </div>
+              <div class="capability-card">
+                <span class="cap-icon">📋</span>
+                <span>Assign tasks to team members</span>
+              </div>
+              <div class="capability-card">
+                <span class="cap-icon">📊</span>
+                <span>Track and update task status</span>
+              </div>
+              <div class="capability-card">
+                <span class="cap-icon">❓</span>
+                <span>Answer questions about your team</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-container">
+          <div class="input-wrapper">
+            <textarea
+              id="messageInput"
+              placeholder="Type your message here..."
+              rows="1"
+              onkeydown="handleKeyDown(event)"
+            ></textarea>
+            <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+              <span class="send-icon">➤</span>
+            </button>
+          </div>
+          <p class="input-hint">
+            Press Enter to send, Shift+Enter for new line
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
